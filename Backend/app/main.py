@@ -9,8 +9,10 @@ from uuid import uuid4
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from dotenv import dotenv_values
 from starlette.concurrency import run_in_threadpool
 
+from .database import MetadataStore
 from .storage import S3Store
 
 logger = logging.getLogger(__name__)
@@ -19,11 +21,20 @@ MAX_FILE_SIZE = 50 * 1024 * 1024
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    bucket = os.getenv("S3_BUCKET", "")
-    region = os.getenv("AWS_REGION", "")
+    # Process environment takes priority over the optional local .env file.
+    config = {**dotenv_values(os.path.join(os.path.dirname(__file__), "..", ".env")), **os.environ}
+    bucket = config.get("S3_BUCKET") or ""
+    region = config.get("AWS_REGION") or ""
     if bool(bucket) != bool(region):
         raise RuntimeError("Set both S3_BUCKET and AWS_REGION, or leave both unset.")
     app.state.store = S3Store(region, bucket) if bucket else None
+    url = config.get("TURSO_DATABASE_URL") or ""
+    token = config.get("TURSO_AUTH_TOKEN") or ""
+    if bool(url) != bool(token):
+        raise RuntimeError("Set both TURSO_DATABASE_URL and TURSO_AUTH_TOKEN, or leave both unset.")
+    app.state.metadata = MetadataStore(url, token) if url else None
+    if app.state.metadata:
+        await run_in_threadpool(app.state.metadata.initialize)
     yield
 
 
@@ -44,6 +55,9 @@ def create_app() -> FastAPI:
     def get_store(request: Request):
         return request.app.state.store
 
+    def get_metadata(request: Request):
+        return request.app.state.metadata
+
     @app.get("/api/health")
     def health(store=Depends(get_store)):
         return {"status": "ok", "storageConfigured": store is not None}
@@ -59,9 +73,11 @@ def create_app() -> FastAPI:
             raise HTTPException(502, "Could not load files from storage. Check the server configuration and permissions.") from None
 
     @app.post("/api/uploads", status_code=201)
-    async def upload(request: Request, filename: str = "", store=Depends(get_store)):
+    async def upload(request: Request, filename: str = "", store=Depends(get_store), metadata=Depends(get_metadata)):
         if store is None:
             raise HTTPException(503, "Storage is not configured on the server.")
+        if metadata is None:
+            raise HTTPException(503, "Metadata database is not configured on the server.")
         if not filename or len(filename.encode("utf-8")) > 255:
             raise HTTPException(400, "A valid file name is required.")
         content_length = request.headers.get("content-length")
@@ -80,15 +96,30 @@ def create_app() -> FastAPI:
                     raise HTTPException(413, "File exceeds the 50 MB limit.")
                 await run_in_threadpool(file.write, chunk)
             file.seek(0)
-            key = f"uploads/{uuid4().hex}-{safe_name(filename)}"
+            file_id = uuid4().hex
+            key = f"uploads/{file_id}-{safe_name(filename)}"
             content_type = request.headers.get("content-type") or "application/octet-stream"
+            try:
+                await run_in_threadpool(metadata.create_file, file_id, key, filename, content_type, size)
+            except Exception:
+                logger.error("Failed to create file metadata")
+                raise HTTPException(502, "Could not save file metadata.") from None
             try:
                 # boto3 is synchronous; keep the event loop free during the upload.
                 await run_in_threadpool(store.put, key, file, content_type)
             except Exception:
                 logger.exception("Failed to upload to S3")
+                try:
+                    await run_in_threadpool(metadata.set_status, file_id, "upload_failed")
+                except Exception:
+                    logger.error("Failed to update file metadata after upload failure")
                 raise HTTPException(502, "Could not upload to storage. Check the server configuration.") from None
-        return {"key": key}
+            try:
+                await run_in_threadpool(metadata.set_status, file_id, "uploaded")
+            except Exception:
+                logger.error("Failed to update file metadata after upload")
+                raise HTTPException(502, "File reached storage, but metadata could not be updated.") from None
+        return {"key": key, "file_id": file_id}
 
     return app
 
