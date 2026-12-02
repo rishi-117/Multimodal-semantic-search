@@ -47,6 +47,19 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). The frontend proxies API requests to port 8080; API documentation is available at [http://127.0.0.1:8080/docs](http://127.0.0.1:8080/docs). Leave both `AWS_REGION` and `S3_BUCKET` unset to preview the interface without storage. Environment variables are read from the process environment; `.env` files are not automatically loaded.
 
+## Project structure
+
+```text
+Backend/
+  app/
+    __init__.py  # Marks app as a Python package.
+    __main__.py  # Starts the server when you run python -m app.
+    main.py      # FastAPI routes and upload handling.
+    storage.py   # S3 file listing and uploads.
+  tests/         # Backend API tests.
+Frontend/        # React interface.
+```
+
 ## Configuration
 
 See [Backend/.env.example](Backend/.env.example) and [Frontend/.env.example](Frontend/.env.example). The backend uses the standard AWS credential chain and requires `s3:ListBucket` on the bucket and `s3:PutObject` for the `uploads/` prefix, plus any permissions required by the bucket's encryption configuration. It uses a temporary file before uploading to S3; upload progress shows the transfer to the API followed by saving to storage.

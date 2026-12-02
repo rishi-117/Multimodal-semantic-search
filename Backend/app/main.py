@@ -71,6 +71,7 @@ def create_app() -> FastAPI:
                     raise HTTPException(413, "File exceeds the 50 MB limit.")
             except ValueError:
                 raise HTTPException(400, "Invalid content length.") from None
+        # Enforce the limit while streaming, even if Content-Length is absent.
         size = 0
         with TemporaryFile() as file:
             async for chunk in request.stream():
@@ -82,6 +83,7 @@ def create_app() -> FastAPI:
             key = f"uploads/{uuid4().hex}-{safe_name(filename)}"
             content_type = request.headers.get("content-type") or "application/octet-stream"
             try:
+                # boto3 is synchronous; keep the event loop free during the upload.
                 await run_in_threadpool(store.put, key, file, content_type)
             except Exception:
                 logger.exception("Failed to upload to S3")
