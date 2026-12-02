@@ -1,1 +1,0 @@
-"""OmniSeek backend package."""

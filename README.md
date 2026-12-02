@@ -34,7 +34,7 @@ pip install -r requirements-dev.txt
 export AWS_PROFILE=your-profile # or use another AWS credential source
 export AWS_REGION=your-bucket-region
 export S3_BUCKET=your-private-bucket
-python -m app
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8080
 ```
 
 In a second terminal, start the frontend:
@@ -52,8 +52,6 @@ Open [http://localhost:5173](http://localhost:5173). The frontend proxies API re
 ```text
 Backend/
   app/
-    __init__.py  # Marks app as a Python package.
-    __main__.py  # Starts the server when you run python -m app.
     main.py      # FastAPI routes and upload handling.
     storage.py   # S3 file listing and uploads.
   tests/         # Backend API tests.
