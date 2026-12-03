@@ -1,0 +1,3 @@
+Solar: Grid connection
+
+A grid-connected solar installation may use electricity from the grid when local generation is insufficient. Export rules and backup behavior depend on the system and location.

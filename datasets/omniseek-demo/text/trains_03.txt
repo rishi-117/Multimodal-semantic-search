@@ -1,0 +1,3 @@
+Trains: Electric trains
+
+Some trains receive electric power from an overhead wire or a separate rail. Their motors turn electrical energy into motion.

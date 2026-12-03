@@ -1,0 +1,3 @@
+Search: Text retrieval
+
+A text retrieval pipeline divides documents into passages, embeds them, and searches for passages similar to a question. The system can return source references with an answer.

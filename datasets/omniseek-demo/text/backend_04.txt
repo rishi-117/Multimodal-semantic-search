@@ -1,0 +1,3 @@
+Backend: Background workers
+
+A background worker processes tasks outside the lifetime of an HTTP request. It can download an uploaded file, extract content, and update a processing status.

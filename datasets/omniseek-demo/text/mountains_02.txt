@@ -1,0 +1,3 @@
+Mountains: Weather
+
+Mountain weather can change quickly with elevation and exposure. A hiking plan should account for temperature, wind, and local forecasts.

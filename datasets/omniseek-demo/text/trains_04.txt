@@ -1,0 +1,3 @@
+Trains: Braking
+
+A moving train needs distance to stop, so railway operations use signals and speed limits to manage safe separation. Braking distance varies with conditions.

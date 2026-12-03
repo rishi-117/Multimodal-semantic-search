@@ -1,0 +1,3 @@
+Solar: Solar panels
+
+Solar panels use photovoltaic cells to convert sunlight into electrical energy. The output varies with sunlight, panel orientation, temperature, and shading.

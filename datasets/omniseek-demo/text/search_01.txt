@@ -1,0 +1,3 @@
+Search: Embeddings
+
+An embedding is a numerical representation of content. A search system can compare an embedded query with stored vectors to find semantically similar items.

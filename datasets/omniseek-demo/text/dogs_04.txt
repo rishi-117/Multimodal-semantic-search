@@ -1,0 +1,3 @@
+Dogs: Scent
+
+Dogs use their sense of smell to investigate their environment. Some trained dogs search for missing people by following scent information.

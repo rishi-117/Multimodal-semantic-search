@@ -1,0 +1,3 @@
+Search: Evaluation
+
+Search quality can be evaluated using example queries and known relevant documents. Precision and recall capture different aspects of retrieval performance.

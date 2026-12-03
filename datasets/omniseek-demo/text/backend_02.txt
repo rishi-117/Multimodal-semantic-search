@@ -1,0 +1,3 @@
+Backend: Idempotency
+
+An idempotent operation can be repeated without changing the final outcome after the first successful application. This is useful when messages may be delivered more than once.

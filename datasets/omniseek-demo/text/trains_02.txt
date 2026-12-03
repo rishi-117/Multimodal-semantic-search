@@ -1,0 +1,3 @@
+Trains: Timetables
+
+A railway timetable lists planned departure and arrival times. Passengers should check the latest service information because schedules can change.

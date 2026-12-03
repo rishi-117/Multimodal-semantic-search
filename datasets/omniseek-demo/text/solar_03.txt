@@ -1,0 +1,3 @@
+Solar: Energy storage
+
+A battery can store some electricity generated during sunny periods for use later. Storage capacity and power rating describe different aspects of a battery system.

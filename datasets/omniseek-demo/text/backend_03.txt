@@ -1,0 +1,3 @@
+Backend: Object storage
+
+Object storage keeps files as objects identified by keys. Application metadata can be stored separately in a database and refer back to the object key.

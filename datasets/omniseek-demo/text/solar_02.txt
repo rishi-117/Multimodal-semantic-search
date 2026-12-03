@@ -1,0 +1,3 @@
+Solar: Inverters
+
+Solar panels commonly produce direct current, while many electrical grids and household devices use alternating current. An inverter performs the conversion.

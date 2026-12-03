@@ -1,0 +1,3 @@
+Search: Cosine similarity
+
+Cosine similarity measures the angle between two vectors. A larger score can indicate greater alignment, but it is not a calibrated probability of relevance.

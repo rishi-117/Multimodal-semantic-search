@@ -1,0 +1,14 @@
+[
+  {"query":"What converts solar panel electricity from DC to AC?","source_any":["solar_02.txt","solar_brief.pdf","solar_energy.txt"],"description":"Solar inverter text"},
+  {"query":"What do dogs use to communicate?","source_any":["dogs_01.txt","dogs_brief.pdf"],"description":"Dog communication text"},
+  {"query":"How do message queues help background workers?","source_any":["backend_01.txt","backend_04.txt","backend_brief.pdf","backend_reliability_brief.pdf"],"description":"Queue and worker text"},
+  {"query":"How does cosine similarity compare vectors?","source_any":["search_02.txt","search_brief.pdf","vector_search_notes.txt"],"description":"Vector similarity text"},
+  {"query":"What makes ocean waves?","source_any":["ocean_01.txt","ocean_brief.pdf"],"description":"Ocean waves text"},
+  {"query":"a cat","visual_any":["cats_","cat.jpg","pfpCF.jpg","kitten.mp4"],"description":"Cat image or video"},
+  {"query":"a dog","visual_any":["dogs_","dog.jpg","dog2.jpg","dog3.jpg"],"description":"Dog images"},
+  {"query":"a bicycle","visual_any":["bicycles_","bike.jpg"],"description":"Bicycle images"},
+  {"query":"a mountain landscape","visual_any":["mountains_"],"description":"Mountain images"},
+  {"query":"a panda eating bamboo","visual_any":["panda.mp4"],"description":"Panda video"},
+  {"query":"kittens playing with a ball","visual_any":["kitten.mp4","cats_"],"description":"Kitten video or cat image"},
+  {"query":"renewable energy","visual_none":["kitten.mp4","panda.mp4","Vid1.webm","ghost.jpg"],"description":"Do not return unrelated animals for energy"}
+]

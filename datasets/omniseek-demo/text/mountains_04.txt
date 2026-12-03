@@ -1,0 +1,3 @@
+Mountains: Hiking
+
+A mountain hiking plan should match the route to the group and available daylight. Carrying water, a map, and suitable clothing helps with changing conditions.

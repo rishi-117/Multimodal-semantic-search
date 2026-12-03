@@ -1,0 +1,3 @@
+Bicycles: Brakes
+
+Bicycle brakes slow the wheels by applying friction. Riders should check that the brake levers and pads work before a trip.

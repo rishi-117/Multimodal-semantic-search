@@ -1,0 +1,3 @@
+Dogs: Training
+
+Reward-based dog training reinforces a desired behavior with something the dog values. Short, consistent practice sessions can help a dog learn a new cue.

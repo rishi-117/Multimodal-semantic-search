@@ -1,0 +1,3 @@
+Backend: Message queues
+
+A message queue lets a producer submit work for a separate consumer to process. The consumer can acknowledge a message after its work completes.

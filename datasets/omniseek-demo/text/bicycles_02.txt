@@ -1,0 +1,3 @@
+Bicycles: Gears
+
+Bicycle gears change the relationship between pedaling and wheel rotation. A lower gear can make a steep climb easier, although the rider may pedal more often.
