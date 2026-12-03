@@ -3,3 +3,9 @@ uvicorn==0.55.0
 boto3==1.44.17
 libsql==0.1.11
 python-dotenv==1.2.4
+groq==0.37.1
+qdrant-client>=1.12,<2
+sentence-transformers>=3.0,<6
+transformers>=4.40,<5
+torch>=2.2,<3
+Pillow>=10,<13

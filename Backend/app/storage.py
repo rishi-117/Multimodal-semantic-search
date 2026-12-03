@@ -6,9 +6,9 @@ from boto3.s3.transfer import TransferConfig
 
 
 class S3Store:
-    def __init__(self, region: str, bucket: str):
+    def __init__(self, region: str, bucket: str, profile_name: str | None = None):
         self.bucket = bucket
-        self.client = boto3.Session(region_name=region).client("s3")
+        self.client = boto3.Session(region_name=region, profile_name=profile_name).client("s3")
         # Keep uploads within the API's file limit as a single PutObject.
         self.transfer_config = TransferConfig(multipart_threshold=51 * 1024 * 1024)
 
@@ -28,3 +28,9 @@ class S3Store:
             ExtraArgs={"ContentType": content_type},
             Config=self.transfer_config,
         )
+
+    def download(self, key, path) -> None:
+        self.client.download_file(self.bucket, key, str(path))
+
+    def open_object(self, key):
+        return self.client.get_object(Bucket=self.bucket, Key=key)["Body"]
